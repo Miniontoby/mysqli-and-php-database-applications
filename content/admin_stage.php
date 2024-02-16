@@ -100,7 +100,7 @@ if ($submit == "Save Changes") {
 	// the variable $users will be passed in as an array if any
 	// of the checkbox fields for users were checked in the form.
 	if (is_array($users)) {
-		while (list(,$username) = each($users)) {
+		foreach ($users as $username) {
 			// grant access on this stage to the user
 			safe_query("grant select,insert,delete,update on $stage_table to $username");
 

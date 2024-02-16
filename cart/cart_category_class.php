@@ -29,8 +29,8 @@ class CartCategory extends Category {
 	// This is the constructor method for the CartCategory class.
 	// Its arguments are passed on to the Category constructor
 	// method.
-	function CartCategory ($parent="",$atts="") {
-		$this->Category($parent,$atts);
+	function __construct($parent="",$atts="") {
+		parent::__construct($parent,$atts);
 	}
 
 	// void AddProduct ([object parent [, array attributes]])

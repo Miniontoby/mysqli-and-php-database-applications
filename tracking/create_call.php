@@ -87,7 +87,7 @@ EOQ;
 		// get the existing record.
 		$result = safe_query("select * from customers where customer_id = $customer_id");
 		$row = mysqli_fetch_array($result,MYSQLI_ASSOC);
-		while(list($field, $value) = each($row)){
+		foreach ($row as $field => $value) {
 			// for each column from the database record
 			if ($value != $$field && empty($$field)) {
 				// the value from the form ($$field -  i.e. the variable with the same name

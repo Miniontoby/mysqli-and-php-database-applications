@@ -150,7 +150,7 @@ if (!empty($p->product_id))
 		// by only getting the index of each entry in the styles array,
 		// we avoid unnecessarily creating new copies of the Style 
 		// objects it contains.
-		while (list($i,) = each($p->styles))
+		foreach (array_keys($p->styles) as $i)
 		{
 			$values[] = anchor_tag("admin_style.php?style_id="
 					.$p->styles[$i]->style_id

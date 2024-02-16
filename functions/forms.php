@@ -146,7 +146,7 @@ function radio_field (string $name="", $value="", $label="", $match=""): string 
 function select_field (string $name="", $array="", $value=""): string {
 	$output = "<select name='$name'>\n";
 	if (is_array($array)) {
-		while (list($avalue,$alabel) = each($array)) {
+		foreach ($array as $avalue => $alabel) {
 			$selected = ($avalue == $value || $alabel == $value) ? "selected" : "";
 			$output .= "<option value='$avalue' $selected>$alabel</option>\n";
 		}
@@ -175,7 +175,7 @@ function db_radio_field (string $name="", $table="", $value_field="", $label_fie
 	$values = db_values_array($table, $value_field, $label_field, $sort_field, $where);
 
 	$output = "";
-	while (list($value, $label) = each($values)) {
+	foreach ($values as $value => $label) {
 		$output .= radio_field($name, $value, $label, $match) . "&nbsp;\n";
 	}
 	return $output;

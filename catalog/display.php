@@ -1,5 +1,5 @@
 <?php
-$category_id = $_GET['category_id'];
+$category_id = (isset($_GET['category_id'])) ? $_GET['category_id'] : '';
 
 // if no category_id value is supplied, redirect the user to the main page
 // of the catalog

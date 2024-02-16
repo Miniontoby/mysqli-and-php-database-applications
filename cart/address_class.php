@@ -37,7 +37,7 @@ class Address extends User {
 	// This is the constructor method for the Address class.
 	// It passes its arguments to the Base class constructor
 	// (defined in cart_base.php) to set properties for the object.
-	function Address ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->Base($parent,$atts);
 	}
 
@@ -94,6 +94,7 @@ class Address extends User {
 	// set to an error message and the method returns FALSE. Otherwise,
 	// it returns the result of an update to the addresses table.
 	function SaveAddress(): int {
+		global $mylink;
 		if (empty($this->user_id)) {
 			// an address must belong to a user. if the user_id
 			// property is empty, call the SaveUser() function

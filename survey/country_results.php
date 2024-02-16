@@ -53,7 +53,7 @@ print table_row($answercells);
 
 // walk through the list of answers for this question.
 reset($answers);
-while (list($answer_id,$arr) = each($answers)) {
+foreach ($answers as $answer_id => $arr) {
 	$answer = $arr["answer"];
 	$atotal = $arr["votes"];
 
@@ -72,7 +72,7 @@ while (list($answer_id,$arr) = each($answers)) {
 	$valuecells = table_cell($answer);
 
 	reset($this_range);
-	while (list($country,$votes) = each($this_range)) {
+	foreach ($this_range as $country => $votes) {
 		if ($atotal > 0 && $votes > 0) {
 			// for each country, if there are more than 0 total votes for the answer and more than
 			// 0 votes for the country, then get the votes for this country as a percentage of the total.

@@ -51,7 +51,7 @@ print table_row($answer_cells);
 
 // walk through the list of answers for this question
 reset($answers);
-while (list($answer_id,$arr) = each($answers)) {
+foreach ($answers as $answer_id => $arr) {
 	$answer = $arr["answer"];
 	$atotal = $arr["votes"];
 
@@ -71,7 +71,7 @@ while (list($answer_id,$arr) = each($answers)) {
 	$valuecells = table_cell($answer);
 
 	reset($this_range);
-	while (list($age_range,$votes) = each($this_range)) {
+	foreach ($this_range as $age_range => $votes) {
 		// for each age range, if there are more than 0 total votes for the answer and more than 0 votes for
 		// the age range, then get the number of answers for  the age range a percentage of the total.
 		// otherwise, display a blank space (&nbsp;) to fill out the cell.

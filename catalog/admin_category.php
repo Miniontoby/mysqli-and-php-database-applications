@@ -87,7 +87,7 @@ if (!empty($c->category_id))
 		// by only getting the index of each entry in the products
 		// array, we avoid unnecessarily creating new copies of the
 		// Product objects it contains.
-		while (list($i,) = each($c->products))
+		foreach (array_keys($c->products) as $i)
 		{
 			$values[] = anchor_tag("admin_product.php"
 					."?product_id="

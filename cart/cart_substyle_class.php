@@ -29,8 +29,8 @@ class CartSubStyle extends SubStyle {
 	// This is the constructor method for the CartSubStyle class.
 	// It passes its arguments on to the SubStyle constructor
 	// to set properties for the object.
-	function CartSubStyle ($parent="",$atts="") {
-		$this->SubStyle($parent,$atts);
+	function __construct($parent="",$atts="") {
+		parent::__construct($parent,$atts);
 	}
 
 	// string PrintSubStyle ([int style_price [, string style_description [, string product_description]]])

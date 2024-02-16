@@ -88,7 +88,7 @@ if (!empty($zapthis) && is_array($zapthis)) {
 	// from the database. this is done by checking HTML checkbox fields named "zapthis[]", set to the ID values of the addresses.
 	// if at least one of the checkboxes was set, PHP will return the values in array variable $zapthis. (if no checkboxes
 	// are checked, $zapthis is not necessarily empty, but it will not be an array.)
-	while (list(,$aid) = each($zapthis)) {
+	foreach ($zapthis as $aid) {
 		$cart->DeleteAddress($aid);
 		// delete the address records using the DeleteAddress() method of the Address class (defined in address_class.php)
 	}
@@ -155,7 +155,7 @@ elseif ($cart->address_count > 1) {
 	$useme_row = "";
 
 	// walk through the array of addresses
-	while (list($i,) = each($cart->addresses)) {
+	foreach (array_keys($cart->addresses) as $i) {
 		// use a reference to avoid copying the object
 		$a = &$cart->addresses[$i];
 

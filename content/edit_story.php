@@ -222,7 +222,7 @@ if (!empty($body)) {
 		$in_p = 0;
 
 		// walk through the array of lines
-		while (list(,$line) = each($lines)) {
+		foreach ($lines as $line) {
 			if (mb_ereg("[^[:space:]]",$line)) {
 				// if there is a non-whitespace character in this line, we're in a paragraph.
 
@@ -244,7 +244,7 @@ if (!empty($body)) {
 
 		// create an array of paragraphs and walk through it
 		$out = preg_split("/<p/i",$body);
-		while (list($key,$value) = each($out)) {
+		foreach ($out as $key => $value) {
 			$value = trim($value);
 
 			// if this is an empty line, skip it.

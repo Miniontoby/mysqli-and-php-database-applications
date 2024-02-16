@@ -45,7 +45,7 @@ reset($answers);
 // begin the list of column header cells.
 $answercells = table_cell("<b>State</b>");
 
-while (list($answer_id,$starr) = each($answers)) {
+foreach ($answers as $answer_id => $starr) {
 	// get the text of each answer and print it out as a column header.
 	$answer = $starr["answer"];
 	$answercells .= table_cell("<b>$answer</b>");
@@ -70,7 +70,7 @@ while (list($state, $answer_id, $votes) = mysqli_fetch_array($result)) {
 }
 
 // walk through the list of states.
-while (list($state,$starr) = each($state_votes)) {
+foreach ($state_votes as $state => $starr) {
 	// begin the list of data cells with the name of the state.
 	$valuecells = table_cell("<b>{$state}</b>");
 
@@ -79,7 +79,7 @@ while (list($state,$starr) = each($state_votes)) {
 
 	// walk through the list of answers for this question.
 	reset($answers);
-	while (list($answer_id,$arr) = each($answers)) {
+	foreach ($answers as $answer_id => $arr) {
 		$votes = 0;
 		if (isset($starr[$answer_id]))
 			$votes = $starr[$answer_id];

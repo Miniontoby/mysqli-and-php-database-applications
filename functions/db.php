@@ -64,7 +64,7 @@ function set_result_variables($result) {
 		print $query . "<li>no array returned : result={$result} row={$row}</li>";
 		return $result;
 	}
-	while (list($key,$value) = each($row)) {
+	foreach ($row as $key => $value) {
 		global $$key;
 		$$key = $value;
 	}
@@ -91,7 +91,7 @@ function fetch_record (string $table, $key="", $value="") {
 		if (is_array($key) && is_array($value)) {
 			$query .= " where ";
 			$and = "";
-			while (list($i,$v) = each($key)) {
+			foreach ($key as $i => $v) {
 				$query .= "$and $v = '" . $value[$i] . "'";
 				$and = " and";
 			}

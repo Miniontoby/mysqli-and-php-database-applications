@@ -59,7 +59,7 @@ if (mysqli_num_rows($result) > 0) {
 
 	// $question_id[] and $answer_id[] are array variables from the form
 	// on the survey page. walk through the list of questions.
-	while (list($key,) = each($question_id)) {
+	foreach (array_keys($question_id) as $key) {
 		if ($answer_id[$key] != "") { // write non-blank responses to the database.
 			safe_query("insert into responses (user_id, answer_id) values ({$user_id}, {$answer_id[$key]})");
 		}
@@ -75,7 +75,7 @@ print paragraph("<b>Thank you. Here are your answers:</b>");
 print "<p>\n";
 $result = safe_query("select * from users where user_id = {$user_id}");
 $row = mysqli_fetch_array($result);
-while (list($field,$value) = each($row)) {
+foreach ($row as $field => $value) {
 	// skip housekeeping fields
 	if (mb_ereg("_",$field) == 0 && intval($field) == 0 && $field != "0") {
 		print "<b>" . ucfirst($field) . ":</b> $value<br>\n";

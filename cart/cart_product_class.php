@@ -29,8 +29,8 @@ class CartProduct extends Product {
 	// This is the constructor method for the CartProduct class.
 	// It passes its arguments on to the Product class constructor
 	// method to set properties for the object.
-	function CartProduct ($parent="",$atts="") {
-		$this->Product($parent,$atts);
+	function __construct($parent="",$atts="") {
+		parent::__construct($parent,$atts);
 	}
 
 	// void AddStyle ([object parent [, array attributes]])
@@ -78,8 +78,7 @@ class CartProduct extends Product {
 				, "<b>Style Order</b>"
 				, "<b>SubStyle Order</b>"
 			);
-			reset($this->styles);
-			while (list($i,) = each($this->styles)) {
+			foreach (array_keys($this->styles) as $i) {
 				// use a reference to avoid copying the object
 				$m = &$this->styles[$i];
 

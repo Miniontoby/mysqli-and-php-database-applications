@@ -30,7 +30,7 @@ class Product extends Category {
 	// and passes its arguments to the Base class constructor
 	// method (defined in base_class.php) to set other properties
 	// for the object.
-	function Product ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->styles = array();
 		$this->Base($parent,$atts);
 	}
@@ -41,6 +41,7 @@ class Product extends Category {
 	// of several properties of the object, the method returns the
 	// result of an update query against the products table.
 	function SaveProduct() {
+		global $mylink;
 		if (empty($this->product_id)) {
 			// if we have no product_id, create a record in
 			// the products table, then get the ID value for
@@ -173,8 +174,7 @@ class Product extends Category {
 	// This method calls the LoadStyle() method on each entry
 	// in the styles array property.
 	function LoadStyles() {
-		reset($this->styles);
-		while (list($i,) = each($this->styles)) {
+		foreach (array_keys($this->styles) as $i) {
 			// we must use a reference to the actual object
 			// contained in the styles array, or that object
 			// will not be updated by the LoadStyle() method.
@@ -219,8 +219,7 @@ class Product extends Category {
 				, "<b>$price_label</b>"
 				, "<b>Details</b>"
 			);
-			reset($this->styles);
-			while (list($i,) = each($this->styles)) {
+			foreach (array_keys($this->styles) as $i) {
 				// use a reference to avoid making a copy
 				// of the Style object in the array
 				$m = &$this->styles[$i];

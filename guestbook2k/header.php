@@ -60,7 +60,7 @@ function print_entry($row,$preserve="") {
 // of currently defined global variables, as HTML form input fields.
 function print_input_fields() {
 	$fields = func_get_args();
-	while (list(,$field) = each($fields)) {
+	foreach ($fields as $field) {
 		print " <tr>\n";
 		print "  <td valign=top align=right><b>" . ucfirst($field) . ":</b></td>\n";
 		print "  <td valign=top align=left><input type='text' name='{$field}' size='40' value=''></td>\n";

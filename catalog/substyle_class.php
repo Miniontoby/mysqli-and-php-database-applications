@@ -9,7 +9,7 @@ class SubStyle extends Style {
 	// This is the constructor method for the SubStyle class.
 	// It passes its arguments on to the Base class constructor
 	// (defined in base_class.php).
-	function SubStyle ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->Base($parent,$atts);
 	}
 
@@ -61,6 +61,7 @@ class SubStyle extends Style {
 	// This method attempts to write the object to the substyles
 	// database table.
 	function SaveSubStyle () {
+		global $mylink;
 		if (empty($this->substyle_id)) {
 			// if no substyle_id is defined, create a record
 			// in the substyles table, get the ID for that

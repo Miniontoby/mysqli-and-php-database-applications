@@ -30,7 +30,7 @@ $s = new Style(""
 // load information about any substyles that had the 'Use?' checkbox checked
 // into the Style object
 if (is_array($s_use)) {
-	while (list(,$rno) = each($s_use)) {
+	foreach ($s_use as $rno) {
 		$s->substyles[] = new SubStyle(""
 			, array("category_id"=>$category_id
 				, "product_id"=>$product_id
@@ -156,13 +156,11 @@ $substyles[] = new SubStyle("");
 
 $subcount = count($substyles);
 
-reset($substyles);
-
 // we start the index values for the array fields containing substyle information at 1 because we use the empty() function to determine
 // if the substyle has been checked for use, and empty() returns TRUE
 // for a value of 0.
 $i = 1;
-while (list($ti,) = each($substyles)) {
+foreach (array_keys($substyles) as $ti) {
 	// using the key value to make a reference to the entry in the substyles array prevents making a copy of the SubStyle object
 	// already defined there.
 	$t = &$substyles[$ti];

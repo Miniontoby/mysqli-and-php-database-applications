@@ -62,7 +62,7 @@ function table_row () {
 	$cellstring = "";
 
 	$cells = func_get_args();
-	while (list(,$cell) = each($cells)) {
+	foreach ($cells as $cell) {
 		if (is_array($cell)) $attlist .= get_attlist($cell);
 		else {
 			if (!mb_eregi("<td",$cell)) {

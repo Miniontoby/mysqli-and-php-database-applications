@@ -23,7 +23,7 @@ class Style extends Product {
 	// It assigns an empty array to the substyles property,
 	// and passes its arguments to the Base class constructor
 	// (defined in base.php) to set other properties for the object.
-	function Style ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->substyles = array();
 		$this->Base($parent,$atts);
 	}
@@ -84,6 +84,7 @@ class Style extends Product {
 	// It updates the styles table, as well as deleting and recreating
 	// the mapping of this style to any substyles.
 	function SaveStyle () {
+		global $mylink;
 		if (empty($this->style_id)) {
 			// if the style_id property is empty, create
 			// a record in the styles table, get the ID value
@@ -116,8 +117,7 @@ class Style extends Product {
 		// substyles
 		safe_query("delete from style_substyle_map where style_id = $this->style_id");
 
-		reset($this->substyles);
-		while (list($i,) = each($this->substyles)) {
+		foreach (array_keys($this->substyles) as $i) {
 			$t = &$this->substyles[$i];
 			$t->style_id = $this->style_id;
 			$t->product_id = $this->product_id;
@@ -181,9 +181,8 @@ class Style extends Product {
 			// if any substyles have been mapped to this style,
 			// print them out as a comma-separated list
 			$dsc_cell .= " <b>Available in:</b> ";
-			reset($this->substyles);
 			$comma = "";
-			while (list($i,$m) = each($this->substyles)) {
+			foreach ($this->substyles as $i => $m) {
 				//$m = $this->substyles[$i];
 				if ($m->description == $this->description || $m->description == $product_dsc) $m->description = "";
 				$dsc_cell .= $comma;

@@ -48,7 +48,8 @@ if (empty($PHP_AUTH_USER) || (!empty($newuser) && $olduser == $PHP_AUTH_USER)){
 // if the attempt to connect to MySQL fails, the authenticate() funtion
 // is called again.  the '@' symbol suppresses any error message from
 // mysqli_connect().
-$mylink = @mysqli_connect("localhost", $PHP_AUTH_USER, $PHP_AUTH_PW) or authenticate($realm,"Could not login to db as $PHP_AUTH_USER");
+include_once("../config.php");
+$mylink = @mysqli_connect($db_host, $PHP_AUTH_USER, $PHP_AUTH_PW) or authenticate($realm,"Could not login to db as $PHP_AUTH_USER");
 
 // at this point, if the script is still running, the connection attempt
 // was successful. select the netsloth database.

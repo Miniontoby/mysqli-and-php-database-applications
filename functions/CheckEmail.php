@@ -18,7 +18,7 @@
 // NOT validate the email address in any functional way. Just because
 // it looks OK doesn't mean it works.
 
-function validate_email(string $eaddr=""): boolean {
+function validate_email(string $eaddr=""): bool {
 	if (empty($eaddr)) return false;
 	$laddr = "";
 	$laddr = $eaddr;
@@ -35,28 +35,28 @@ function validate_email(string $eaddr=""): boolean {
 	return(is_addr_spec($laddr));
 }
 
-function is_addr_spec(string $eaddr=""): boolean {
+function is_addr_spec(string $eaddr=""): bool {
 	list($local_part,$domain) = preg_split('/\@/',$eaddr);
 	if (!is_local_part($local_part) || !is_domain($domain)) return false;
 	else return true;
 }
 
-function is_local_part(string $local_part=""): boolean {
+function is_local_part(string $local_part=""): bool {
 	if (empty($local_part)) return false;
 
 	$bit_array = preg_split('/\./',$local_part);
-	while (list(,$bit) = each($bit_array)) {
+	foreach ($bit_array as $bit) {
 		if (!is_word($bit)) return false;
 	}
 	return true;
 }
 
-function is_word(string $word=""): boolean {
+function is_word(string $word=""): bool {
 	if (preg_match('/^".*"$/i',$word)) return(is_quoted_string($word));
 	return(is_atom($word));
 }
 
-function is_quoted_string(string $word=""): boolean {
+function is_quoted_string(string $word=""): bool {
 	$word = preg_replace('/^"/','',$word);	// remove leading quote
 	$word = preg_replace('/"$/','',$word);	// remove trailing quote
 	$word = preg_replace('/\\+/','',$word);	// remove any quoted-pairs
@@ -65,7 +65,7 @@ function is_quoted_string(string $word=""): boolean {
 	return true;
 }
 
-function is_atom(string $atom=""): boolean {
+function is_atom(string $atom=""): bool {
 	if (
 	(preg_match('/[\(\)\<\>\@\,\;\:\\\"\.\[\]]/',$atom))	// specials
 		|| (preg_match('/\040/',$atom))			// SPACE
@@ -76,26 +76,26 @@ function is_atom(string $atom=""): boolean {
 	return true;
 }
 
-function is_domain(string $domain=""): boolean {
+function is_domain(string $domain=""): bool {
 	if (empty($domain)) return false;
 
 	// this is not strictly required, but is 99% likely sign of a bad domain
 	if (!preg_match('/\./',$domain)) return false;
 
 	$dbit_array = preg_split('/./',$domain);
-	while (list(,$dbit) = each($dbit_array)) {
+	foreach ($dbit_array as $dbit) {
 		if (!is_sub_domain($dbit)) return false;
 	}
 	return true;
 }
 
-function is_sub_domain(string $subd=""): boolean {
+function is_sub_domain(string $subd=""): bool {
 	if (preg_match('/^\[.*\]$/',$subd)) // domain-literal
 		return(is_domain_literal($subd));
 	return(is_atom($subd));
 }
 
-function is_domain_literal(string $dom=""): boolean {
+function is_domain_literal(string $dom=""): bool {
 	$dom = preg_replace('/\\+/','',$dom);	// remove quoted pairs
 	if (preg_match('/[\[\]\\\r]/',$dom))	// bad dtext characters
 		return false;

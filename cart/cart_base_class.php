@@ -198,11 +198,9 @@ EOQ;
 	// method to set the thumb_src property to the correct
 	// corresponding thumbnail file name.
 	function Construct ($atts="") {
-		if (is_array($atts)) {
-			while (list($name,$value) = each($atts)) {
+		if (is_array($atts))
+			foreach ($atts as $name => $value)
 				if (!empty($value) && !is_array($value)) $this->$name = $value;
-			}
-		}
 		if (!empty($this->image_src)) $this->set_thumb_src();
 	}
 

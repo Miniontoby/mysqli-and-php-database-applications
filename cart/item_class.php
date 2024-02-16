@@ -32,7 +32,7 @@ class Item extends Order {
 	// It passes its arguments to the Base class constructor
 	// (defined in cart_base_class.php) to set properties
 	// for the object.
-	function Item ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->Base($parent,$atts);
 	}
 

@@ -38,7 +38,7 @@ class Order extends Address {
 	// and passes its arguments to the Base class constructor
 	// (defined in cart_base_class.php) to set other properties
 	// for the object.
-	function Order ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->items = array();
 		$this->Base($parent,$atts);
 	}
@@ -146,7 +146,7 @@ class Order extends Address {
 			// replace them with the contents of
 			// the items property.
 			safe_query("delete from items where order_id = {$this->order_id}");
-			while (list($i,) = each($this->items)) {
+			foreach (array_keys($this->items) as $i) {
 				// use a reference to set the properties of the objects stored in the array
 				$item = &$this->items[$i];
 				$item->order_id = $this->order_id;
@@ -167,13 +167,11 @@ class Order extends Address {
 		$this->total_quantity = 0;
 		$this->total_price = 0;
 
-		reset($this->items);
-
 		// build a new copy of the items property
 		$new_items = array();
 
 		// get a copy of each object in the items array
-		while (list(,$i) = each($this->items)) {
+		foreach ($this->items as $i)
 			if ($i->killme != "yes") {
 				// set the totals for this item
 				// and store it in the new items array
@@ -184,7 +182,6 @@ class Order extends Address {
 			}
 		}
 		$this->items = $new_items;
-		reset($this->items);
 
 		// set a default for the shipping method
 		if (empty($this->shipping_id)) $this->shipping_id = 1;
@@ -289,14 +286,13 @@ class Order extends Address {
 		$a = array("category","product","style","substyle");
 
 		// walk through the list of items for this order
-		while (list($i,) = each($this->items)) {
+		foreach (array_keys($this->items) as $i) {
 			$item = &$this->items[$i];
-			reset($a);
 			$sep = "";
 			$name = "";
 
 			// for each property name...
-			while (list(,$n) = each($a)) {
+			foreach ($a as $n) {
 				if (!empty($item->$n)) {
 					// the property is not empty -
 					// add it to the description

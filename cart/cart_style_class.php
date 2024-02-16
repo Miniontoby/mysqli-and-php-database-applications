@@ -29,8 +29,8 @@ class CartStyle extends Style {
 	// This is the constructor method for the CartStyle class.
 	// It passes its arguments on to the Style class constructor
 	// to set properties for the object.
-	function CartStyle ($parent="",$atts="") {
-		$this->Style($parent,$atts);
+	function __construct($parent="",$atts="") {
+		parent::__construct($parent,$atts);
 	}
 
 	// void AddSubStyle ([object parent [, array attributes]])
@@ -82,8 +82,7 @@ class CartStyle extends Style {
 			// there are substyles for this style - the order forms will be displayed at that level. display the substyles.
 			$style_order_cell = "<b>Available in:</b> ";
 
-			reset($this->substyles);
-			while (list($i,) = each($this->substyles)) {
+			foreach (array_keys($this->substyles) as $i) {
 				// use a reference to avoid copying the object
 				$m = &$this->substyles[$i];
 

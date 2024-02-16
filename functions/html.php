@@ -94,7 +94,7 @@ function paragraph ($atts=""): string {
 function ul_list ($values=""): string {
 	$output = "<ul>\n";
 	if (is_array($values)) {
-		while (list(,$value) = each($values)) {
+		foreach ($values as $value) {
 			$output .= " <li>{$value}</li>\n";
 		}
 	}

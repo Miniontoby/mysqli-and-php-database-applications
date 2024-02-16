@@ -51,7 +51,7 @@ if ($submit == "Delete Entries") {
 	// will submit back to this script
 	print "<form method=post>\n<ul>\n";
 	if (is_array($entry_id)) {
-		while (list(,$value) = each($entry_id)) {
+		foreach ($entry_id as $value) {
 			print <<<EOQ
 <li>Delete entry #$value?
 <input type=hidden name="entry_id[]" value="$value">
@@ -69,7 +69,7 @@ EOQ;
 } elseif ($submit == "Confirm Delete") {
 	// presumably coming from the above form on this page. delete entries in the entry_id[] array
 	if (is_array($entry_id)) {
-		while (list($key,$value) = each($entry_id)) {
+		foreach ($entry_id as $value) {
 			print "<li>Deleting entry #$value\n";
 			$q = "delete from guestbook where entry_id = $value";
 			safe_query($q);

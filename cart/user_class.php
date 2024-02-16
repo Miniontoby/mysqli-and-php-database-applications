@@ -43,7 +43,7 @@ class User extends Base {
 	// It assigns an empty array to the addresses property,
 	// and passes its arguments to the Base class constructor
 	// to set other properties for the object.
-	function User ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->addresses = array();
 		$this->Base($parent,$atts);
 	}
@@ -60,7 +60,7 @@ class User extends Base {
 	// If a record is found, its values are passed to the Construct()
 	// method of the Base class to be set as properties of the
 	// object.
-	function FetchUser($key=""): boolean {
+	function FetchUser($key=""): bool {
 		$where = "";
 		if (is_numeric($key)) $where = "user_id = $key";
 		elseif ($key > "") $where = "email = '$key'";
@@ -86,12 +86,11 @@ class User extends Base {
 	// The address_count property is set to the number
 	// of addresses found.
 	function LoadUser($key=""): void {
-		$this->FetchUser($key);
-		$result = safe_query("select * from addresses where user_id = {$this->user_id}");
-		while ($row = mysqli_fetch_array($result,MYSQLI_ASSOC)) {
-			$this->AddAddress("",$row);
+		if ($this->FetchUser($key) && $this->user_id && !empty($this->user_id)) {
+			$result = safe_query("select * from addresses where user_id = {$this->user_id}");
+			while ($row = mysqli_fetch_array($result,MYSQLI_ASSOC)) $this->AddAddress("",$row);
+			$this->address_count = count($this->addresses);
 		}
-		$this->address_count = count($this->addresses);
 	}
 
 	// void AddAddress ([object parent [, array attributes]])
@@ -107,7 +106,8 @@ class User extends Base {
 	// the user, the error property is set to an error message
 	// and the method returns FALSE.  Otherwise, it returns
 	// the result of an update to the users table.
-	function SaveUser(): int {
+	function SaveUser() {
+		global $mylink;
 		if (empty($this->email)) {
 			$this->error = "Email address required";
 			return FALSE;

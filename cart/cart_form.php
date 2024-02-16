@@ -93,15 +93,14 @@ if ($order_item == "Order!") {
 	// built by PHP from the 'quantity[$row]' fields submitted from the form.
 	$quantity = (array)$quantity;
 
-	reset($cart->items);
-	while (list($row,) = each($cart->items)) {
+	foreach (array_keys($cart->items) as $row) {
 		// by adding 0 explicitly, PHP will set the value of the quantity property to at least 0, even if,
 		// for some reason, the user has set the field to a blank value.
 		$cart->items[$row]->quantity = $quantity[$row] + 0;
 	}
 
 	$remove = (array)$remove;
-	while (list($row,$value) = each($remove)) {
+	foreach ($remove as $row => $value) {
 		// tag the item for removal by CalculateTotals()
 		$cart->items[$row]->killme = $value;
 	}
@@ -116,9 +115,8 @@ print hidden_field("again","please");
 print start_table(array("border"=>1));
 print table_row("<b>Item</b>", "<b>Quantity</b>", "<b>Price</b>", "<b>Total</b>", "<b>Remove?</b>");
 
-reset($cart->items);
 $total_price = 0; $total_quantity = 0;
-while (list($row,$item) = each($cart->items)){
+foreach ($card->items as $row => $item) {
 	// display each item in the cart. the item description will include links to the display page for the
 	// various elements of the item (category, product, style, as applicable). (see above where $item is constructed.)
 

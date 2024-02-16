@@ -1,5 +1,4 @@
 <?php
-
 function set_method_variable_value($method, array $array = []): void {
 	foreach ($array as $key)
 		global $$key;
@@ -9,6 +8,42 @@ function set_method_variable_value($method, array $array = []): void {
 	}
 }
 set_method_variable_value($_SERVER, ['PHP_AUTH_USER', 'PHP_AUTH_PW', 'REMOTE_HOST', 'REMOTE_ADDR', 'REQUEST_URI']);
+
+if (!function_exists('each')) { // this is when php8.0 since each has been DEPRECATED as of PHP 7.2.0, and REMOVED as of PHP 8.0.0. Relying on this function is highly discouraged.
+	/*
+	so you should replace the functions
+
+		while( |)\(list\((\$\w+),( |)(\$\w+)\) = each\((\$\w+)\)\)( |)\{
+		foreach (\5 as \2 => \4) {
+
+
+		while( |)\(list\(,( |)(\$\w+)\) = each\((\$\w+)\)\)( |)\{
+		foreach (\4 as \3) {
+
+
+		while( |)\(list\((\$\w+)( |),\) = each\((\$\w+)\)\)( |)\{
+		foreach (array_keys(\4) as \2) {
+	*/
+	$usage = [];
+	function each(&$array) {
+		global $usage;
+		$id = md5(serialize($array));
+		if (!in_array($id, $usage)) {
+			array_push($usage, $id);
+			echo "Legacy each used!";
+		}
+		$key = key($array);
+		$value = current($array);
+		$each = is_null($key) ? false : [
+			1        => $value,
+			'value'  => $value,
+			0        => $key,
+			'key'    => $key,
+		];
+		next($array);
+		return $each;
+	}
+}
 
 /*
 ********************************************************
@@ -95,11 +130,11 @@ function get_attlist($atts="", $defaults=""): string {
 	//echo "\n[get_attlist] '" . implode(", ", $atts) . "'; '" . implode(", ", $defaults) . "'\n";
 	$attlist = "";
 	$localatts = array();
-	
+
 	if (is_array($defaults)) $localatts = $defaults;
 	if (is_array($atts)) $localatts = array_merge($localatts, $atts);
 
-	while (list($name,$value) = each($localatts)) {
+	foreach ($localatts as $name => $value) {
 		if ($value == "") $attlist .= "$name ";
 		else $attlist .= "$name=\"$value\" ";
 	}

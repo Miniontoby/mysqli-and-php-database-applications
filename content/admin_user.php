@@ -108,7 +108,7 @@ if ($submit == "Save Changes") {
 
 	// the variable $stages will be passed in as an array if any of the checkbox fields for content stages were checked in the form.
 	if (is_array($stages)) {
-		while (list(,$stage) = each($stages)) {
+		foreach ($stages as $stage) {
 			// set the name of the access table for this stage (see admin_stage.php for notes about why these tables exist.)
 			$stage_table = strtolower(trim($stage)) . "_stories";
 

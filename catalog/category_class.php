@@ -17,7 +17,7 @@ class Category extends Base {
 	// The products property is set to an empty array,
 	// and the arguments are passed in to the Base constructor
 	// method (see base_class.php).
-	function Category ($parent="",$atts="") {
+	function __construct($parent="",$atts="") {
 		$this->products = array();
 		$this->Base($parent,$atts);
 	}
@@ -75,6 +75,7 @@ class Category extends Base {
 	// is passed through the cleanup_text() function
 	// (defined in /book/functions/basic.php).
 	function SaveCategory () {
+		global $mylink;
 		$cleandsc = cleanup_text($this->description);
 		if (empty($this->category_id)) {
 			safe_query("insert into categories (category, description) values ('$this->category','$cleandsc')");
@@ -131,7 +132,7 @@ class Category extends Base {
 	// about that product, followed by the product description.
 	function PrintCategory () {
 		print start_table();
-		while (list($i,) = each($this->products)) {
+		foreach (array_keys($this->products) as $i) {
 			$p = &$this->products[$i];
 			print table_row(anchor_tag(
 				"display.php?category_id=$this->category_id"
